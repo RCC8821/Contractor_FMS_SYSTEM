@@ -27,7 +27,7 @@ const BILL_FINAL_BY_OFFICE = require('./All_Fms_Api/Payment/BILL_FINAL_BY_OFFICE
 const Payment_final_bill_Checked = require('./All_Fms_Api/Payment/Payment_FINAL_BILL_CHECKED');
 const Final_bill_Checked_AshokSir = require('./All_Fms_Api/Payment/Final_Bill_Check_By_AshokSir')
 const GetPayment = require('./All_Fms_Api/Payment/Payment')
-
+const SD_Amount = require('./All_Fms_Api/Payment/SD_Amount');
 
 //////  Debit 
 
@@ -87,7 +87,7 @@ app.use('/api', BILL_FINAL_BY_OFFICE);
 app.use('/api',Payment_final_bill_Checked)
 app.use('/api',Final_bill_Checked_AshokSir)
 app.use('/api',GetPayment)
-
+app.use('/api', SD_Amount);
 
 ///// Debit 
 

@@ -178,6 +178,14 @@ const Dashboard = () => {
       allowedUserTypes: ["admin", "Mohit Mishra"],
       category: "debit",
     },
+    {
+  id: "SD_Amount",
+  name: "SD Amount",
+  icon: DollarSign,
+  path: "/dashboard/SD_Amount",
+  allowedUserTypes: ["admin", "Ramprasad"], // Jo user types allow karne hain unhe yahan daalein
+  category: "payment",
+},
   ];
 
   const getPagesByCategory = (category) => {

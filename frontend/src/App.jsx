@@ -21,7 +21,7 @@ import BILL_FINAL_BY_OFFICE from "./components/Payment/BILL_FINAL_BY_OFFICE";
 import BiLL_Checked_BY_RavindraSir from "./components/Payment/BiLL_Checked_BY_RavindraSir";
 import BiLL_Checked_BY_AshokSir from "./components/Payment/BiLL_Checked_BY_AshokSir";
 import Payment_Tally from "./components/Payment/Payment_Tally";
-
+import SD_Amount from "./components/Payment/SD_Amount";
 
 
 ///////// Debit 
@@ -88,7 +88,7 @@ const App = () => {
             element={<BiLL_Checked_BY_AshokSir />}
           />
           <Route path="Payment_Tally" element={<Payment_Tally />} />
-
+<Route path="SD_Amount" element={<SD_Amount />} />
           ////// Debit
 
           <Route path="Material_debit" element={<Material/>}/>

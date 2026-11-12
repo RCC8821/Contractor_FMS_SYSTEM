@@ -16,6 +16,7 @@ import {billFinalByOfficeApi} from './features/Payment/Bill_final_By_Office_Slic
 import { billCheckedByRavindraSirApi } from './features/Payment/BiLL_Checked_BY_RavindraSir_Slice';
 import {billCheckedByAshokSirApi} from './features/Payment/BiLL_Checked_BY_AshokSir_Slice'
 import  {paymentTallyApi}  from './features/Payment/Payment_Tally_Slice'
+import { sdAmountApi } from './features/Payment/SD_Amount_Slice';
 
 
 ///// debit 
@@ -43,7 +44,7 @@ export const store = configureStore({
     [billCheckedByRavindraSirApi.reducerPath]: billCheckedByRavindraSirApi.reducer,
     [billCheckedByAshokSirApi.reducerPath]: billCheckedByAshokSirApi.reducer,
     [paymentTallyApi.reducerPath]: paymentTallyApi.reducer,
-
+[sdAmountApi.reducerPath]: sdAmountApi.reducer,
     /////  debit
 
     [materialSliceApi.reducerPath]: materialSliceApi.reducer,
@@ -69,7 +70,7 @@ export const store = configureStore({
       .concat(billCheckedByRavindraSirApi.middleware)
       .concat(billCheckedByAshokSirApi.middleware)
       .concat(paymentTallyApi.middleware)
-
+.concat(sdAmountApi.middleware)
       /// debit 
 
       .concat(materialSliceApi.middleware)
