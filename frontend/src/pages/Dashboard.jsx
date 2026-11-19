@@ -65,7 +65,7 @@ const Dashboard = () => {
       name: "Contractor Requirement Form",
       icon: FileText,
       path: "/dashboard/Contractor-Requirement-Form",
-      allowedUserTypes: ["admin"],
+      allowedUserTypes: ["admin","Mohit Mishra"],
       category: "fms",
     },
     {
@@ -73,7 +73,7 @@ const Dashboard = () => {
       name: "Contractor Quotation Approval ",
       icon: FileText,
       path: "/dashboard/Approval_For_Meeting",
-      allowedUserTypes: ["admin"],
+      allowedUserTypes: ["admin","Mohit Mishra"],
       category: "fms",
     },
     {
@@ -81,7 +81,7 @@ const Dashboard = () => {
       name: "WORK ORDER ",
       icon: FileText,
       path: "/dashboard/First_Meeting_Attend",
-      allowedUserTypes: ["admin"],
+      allowedUserTypes: ["admin","Mohit Mishra"],
       category: "fms",
     },
     {
@@ -89,7 +89,7 @@ const Dashboard = () => {
       name: "Meeting MOM",
       icon: FileText,
       path: "/dashboard/Meeting_Mom",
-      allowedUserTypes: ["admin"],
+      allowedUserTypes: ["admin","Mohit Mishra"],
       category: "fms",
     },
     {
@@ -97,7 +97,7 @@ const Dashboard = () => {
       name: "Second Meeting Attend",
       icon: FileText,
       path: "/dashboard/Second_Meeting_Attend",
-      allowedUserTypes: ["admin"],
+      allowedUserTypes: ["admin","Mohit Mishra"],
       category: "fms",
     },
 
@@ -138,17 +138,17 @@ const Dashboard = () => {
     },
     {
       id: "BiLL_Checked_BY_RavindraSir",
-      name: "Bill Checked By Ravindra Sir",
+      name: "Bill Checked By Step_1",
       icon: DollarSign,
-      path: "/dashboard/BiLL_Checked_BY_RavindraSir",
+      path: "/dashboard/BiLL_Checked_BY_Step_1",
       allowedUserTypes: ["admin", "Ravindra Singh"],
       category: "payment",
     },
     {
       id: "BiLL_Checked_BY_AshokSir",
-      name: "Bill Checked By Ashok Sir",
+      name: "Bill Checked By Step_2",
       icon: DollarSign,
-      path: "/dashboard/BiLL_Checked_BY_AshokSir",
+      path: "/dashboard/BiLL_Checked_BY_Step_2",
       allowedUserTypes: ["admin", "Ashok Sir"],
       category: "payment",
     },

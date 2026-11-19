@@ -80,11 +80,11 @@ const App = () => {
             element={<BILL_FINAL_BY_OFFICE />}
           />
           <Route
-            path="BiLL_Checked_BY_RavindraSir"
+            path="BiLL_Checked_BY_Step_1"
             element={<BiLL_Checked_BY_RavindraSir />}
           />
           <Route
-            path="BiLL_Checked_BY_AshokSir"
+            path="BiLL_Checked_BY_Step_2"
             element={<BiLL_Checked_BY_AshokSir />}
           />
           <Route path="Payment_Tally" element={<Payment_Tally />} />
