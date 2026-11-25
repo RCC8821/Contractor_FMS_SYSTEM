@@ -13,7 +13,8 @@ const ALLOWED_USER_TYPES = [
   'Mohit Mishra',
   'Ramprasad',
   'Ravindra Singh',
-  'Ashok Sir'
+  'Ashok Sir',
+  'Rahul Singh Chauhan'
 ];
 
 // Login Route

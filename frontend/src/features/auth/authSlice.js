@@ -27,6 +27,7 @@ export const loginUser = createAsyncThunk(
         'Ramprasad': 'Ramprasad',
         'Ashok Sir': 'Ashok Sir',
         'Ravindra Singh': 'Ravindra Singh',
+        'Rahul Singh Chauhan':'Rahul Singh Chauhan',
       };
 
       const frontendUserType = userTypeMap[result.userType] || 'user';

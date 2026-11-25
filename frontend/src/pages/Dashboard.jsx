@@ -141,7 +141,7 @@ const Dashboard = () => {
       name: "Bill Checked By Step_1",
       icon: DollarSign,
       path: "/dashboard/BiLL_Checked_BY_Step_1",
-      allowedUserTypes: ["admin", "Ravindra Singh"],
+      allowedUserTypes: ["admin", "Ravindra Singh","Rahul Singh Chauhan"],
       category: "payment",
     },
     {

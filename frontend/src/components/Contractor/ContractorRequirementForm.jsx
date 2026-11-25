@@ -620,8 +620,6 @@
 
 
 
-
-
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import {
   useGetProjectDropdownsQuery,
@@ -1173,7 +1171,7 @@ const ContractorRequirementForm = () => {
 
                       <div className="lg:col-span-3">
                         <label className="block text-xs font-semibold text-gray-600 mb-1">Work Description {req}</label>
-                        <SearchableSelect name="Work_Description_3" value={q.Work_Description_3} onChange={(e) => handleQuotationChange(ci, qi, e)} options={dropdowns.contractorTypes} placeholder="Select Description" className="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white" />
+                        <input type="text" name="Work_Description_3" value={q.Work_Description_3} onChange={(e) => handleQuotationChange(ci, qi, e)} required placeholder="e.g. Structure, Brick Work, Painting" className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm" />
                       </div>
 
                       <div>
