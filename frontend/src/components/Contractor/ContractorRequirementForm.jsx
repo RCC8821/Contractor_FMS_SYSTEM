@@ -1,10 +1,206 @@
- 
 
-// import React, { useState } from 'react';
+
+
+
+
+
+
+// import React, { useEffect, useMemo, useRef, useState } from 'react';
 // import {
 //   useGetProjectDropdownsQuery,
 //   useSubmitContractorFormMutation,
 // } from '../../features/api/apiSlice';
+
+// // =====================================================
+// // Searchable Dropdown (isi file me)
+// // =====================================================
+// /**
+//  * Searchable dropdown — type karo, matching options upar aa jaate hain.
+//  * <select> ki jagah drop-in: onChange ko { target: { name, value } } milta hai,
+//  * isliye purane handleChange(e) handlers waise hi chalte hain.
+//  *
+//  * Keyboard: ↑ ↓ chalane ke liye · Enter select · Esc band
+//  */
+// const SearchableSelect = ({
+//   name,
+//   value,
+//   onChange,
+//   options = [],
+//   placeholder = 'Select',
+//   loading = false,
+//   className = '',
+// }) => {
+//   const [open, setOpen] = useState(false);
+//   const [query, setQuery] = useState('');
+//   const [active, setActive] = useState(0);
+//   const wrapRef = useRef(null);
+//   const inputRef = useRef(null);
+//   const listRef = useRef(null);
+
+//   const close = () => {
+//     setOpen(false);
+//     setQuery('');
+//   };
+
+//   // Bahar click karne par band
+//   useEffect(() => {
+//     if (!open) return;
+//     const onDown = (e) => {
+//       if (wrapRef.current && !wrapRef.current.contains(e.target)) close();
+//     };
+//     document.addEventListener('mousedown', onDown);
+//     return () => document.removeEventListener('mousedown', onDown);
+//   }, [open]);
+
+//   // Filter: pehle jo shuru me match kare, fir jo beech me match kare
+//   const filtered = useMemo(() => {
+//     const q = query.trim().toLowerCase();
+//     if (!q) return options;
+//     const starts = [];
+//     const contains = [];
+//     for (const o of options) {
+//       const label = String(o).toLowerCase();
+//       if (label.startsWith(q)) starts.push(o);
+//       else if (label.includes(q)) contains.push(o);
+//     }
+//     return [...starts, ...contains];
+//   }, [options, query]);
+
+//   useEffect(() => setActive(0), [query, open]);
+
+//   // Active option ko dikhte hisse me rakho
+//   useEffect(() => {
+//     if (!open || !listRef.current) return;
+//     const el = listRef.current.children[active];
+//     if (el) el.scrollIntoView({ block: 'nearest' });
+//   }, [active, open]);
+
+//   const select = (opt) => {
+//     onChange?.({ target: { name, value: opt } });
+//     close();
+//   };
+
+//   const onKeyDown = (e) => {
+//     if (!open && (e.key === 'ArrowDown' || e.key === 'Enter')) {
+//       e.preventDefault();
+//       setOpen(true);
+//       return;
+//     }
+//     if (!open) return;
+//     if (e.key === 'ArrowDown') {
+//       e.preventDefault();
+//       setActive((a) => Math.min(a + 1, filtered.length - 1));
+//     } else if (e.key === 'ArrowUp') {
+//       e.preventDefault();
+//       setActive((a) => Math.max(a - 1, 0));
+//     } else if (e.key === 'Enter') {
+//       e.preventDefault(); // form submit na ho
+//       if (filtered[active] !== undefined) select(filtered[active]);
+//     } else if (e.key === 'Escape') {
+//       e.preventDefault();
+//       close();
+//     } else if (e.key === 'Tab') {
+//       close();
+//     }
+//   };
+
+//   // Match wala hissa bold
+//   const highlight = (text) => {
+//     const q = query.trim();
+//     if (!q) return text;
+//     const idx = String(text).toLowerCase().indexOf(q.toLowerCase());
+//     if (idx < 0) return text;
+//     const s = String(text);
+//     return (
+//       <>
+//         {s.slice(0, idx)}
+//         <b className="text-blue-700">{s.slice(idx, idx + q.length)}</b>
+//         {s.slice(idx + q.length)}
+//       </>
+//     );
+//   };
+
+//   return (
+//     <div ref={wrapRef} className="relative">
+//       <input
+//         ref={inputRef}
+//         type="text"
+//         name={name}
+//         autoComplete="off"
+//         value={open ? query : value || ''}
+//         placeholder={loading ? 'Loading...' : open && value ? value : placeholder}
+//         onFocus={() => setOpen(true)}
+//         onClick={() => setOpen(true)}
+//         onChange={(e) => {
+//           setQuery(e.target.value);
+//           setOpen(true);
+//         }}
+//         onKeyDown={onKeyDown}
+//         className={`w-full pr-14 cursor-pointer ${className}`}
+//       />
+
+//       {/* Clear + arrow */}
+//       <div className="absolute inset-y-0 right-2 flex items-center gap-1">
+//         {value && !open && (
+//           <button
+//             type="button"
+//             tabIndex={-1}
+//             onMouseDown={(e) => e.preventDefault()}
+//             onClick={() => select('')}
+//             className="text-gray-400 hover:text-red-500 text-base leading-none px-1"
+//             title="Clear"
+//           >
+//             ×
+//           </button>
+//         )}
+//         <button
+//           type="button"
+//           tabIndex={-1}
+//           onMouseDown={(e) => e.preventDefault()}
+//           onClick={() => {
+//             if (open) close();
+//             else {
+//               setOpen(true);
+//               inputRef.current?.focus();
+//             }
+//           }}
+//           className="text-gray-400 px-1"
+//         >
+//           <svg width="14" height="14" viewBox="0 0 20 20" fill="currentColor" className={open ? 'rotate-180' : ''}>
+//             <path d="M5.3 7.3a1 1 0 011.4 0L10 10.6l3.3-3.3a1 1 0 111.4 1.4l-4 4a1 1 0 01-1.4 0l-4-4a1 1 0 010-1.4z" />
+//           </svg>
+//         </button>
+//       </div>
+
+//       {open && (
+//         <ul
+//           ref={listRef}
+//           className="absolute z-50 mt-1 w-full max-h-60 overflow-auto rounded-lg border border-gray-200 bg-white shadow-lg text-sm"
+//         >
+//           {loading ? (
+//             <li className="px-3 py-2 text-gray-400">Loading...</li>
+//           ) : !filtered.length ? (
+//             <li className="px-3 py-2 text-gray-400">Koi match nahi mila</li>
+//           ) : (
+//             filtered.map((opt, i) => (
+//               <li
+//                 key={`${opt}-${i}`}
+//                 onMouseDown={(e) => e.preventDefault()}
+//                 onClick={() => select(opt)}
+//                 onMouseEnter={() => setActive(i)}
+//                 className={`px-3 py-2 cursor-pointer ${
+//                   i === active ? 'bg-blue-50' : ''
+//                 } ${opt === value ? 'font-semibold text-blue-700' : 'text-gray-800'}`}
+//               >
+//                 {highlight(opt)}
+//               </li>
+//             ))
+//           )}
+//         </ul>
+//       )}
+//     </div>
+//   );
+// };
 
 // const fileToBase64 = (file) =>
 //   new Promise((resolve, reject) => {
@@ -266,10 +462,7 @@
 //             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
 //               <div>
 //                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">Project Name {req}</label>
-//                 <select name="Project_Name_1" value={projectData.Project_Name_1} onChange={handleProjectChange} required className="w-full px-3 py-2.5 border border-gray-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-blue-500">
-//                   <option value="">{loadingDropdowns ? 'Loading...' : 'Select Project'}</option>
-//                   {dropdowns.projectNames.map((n, i) => <option key={i} value={n}>{n}</option>)}
-//                 </select>
+//                 <SearchableSelect name="Project_Name_1" value={projectData.Project_Name_1} onChange={handleProjectChange} options={dropdowns.projectNames} placeholder="Select Project" loading={loadingDropdowns} className="px-3 py-2.5 border border-gray-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-blue-500" />
 //               </div>
 
 //               <div>
@@ -279,18 +472,12 @@
 
 //               <div>
 //                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">Project Type {req}</label>
-//                 <select name="Project_Type_1" value={projectData.Project_Type_1} onChange={handleProjectChange} required className="w-full px-3 py-2.5 border border-gray-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-blue-500">
-//                   <option value="">Select Type</option>
-//                   {dropdowns.projectTypes.map((t, i) => <option key={i} value={t}>{t}</option>)}
-//                 </select>
+//                 <SearchableSelect name="Project_Type_1" value={projectData.Project_Type_1} onChange={handleProjectChange} options={dropdowns.projectTypes} placeholder="Select Type" className="px-3 py-2.5 border border-gray-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-blue-500" />
 //               </div>
 
 //               <div>
 //                 <label className="block text-sm font-semibold text-gray-700 mb-1.5">Work Rate Type {req}</label>
-//                 <select name="Work_Rate_Type_1" value={projectData.Work_Rate_Type_1} onChange={handleProjectChange} required className="w-full px-3 py-2.5 border border-gray-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-blue-500">
-//                   <option value="">Select Rate Type</option>
-//                   {WORK_RATE_TYPES.map((t) => <option key={t} value={t}>{t}</option>)}
-//                 </select>
+//                 <SearchableSelect name="Work_Rate_Type_1" value={projectData.Work_Rate_Type_1} onChange={handleProjectChange} options={WORK_RATE_TYPES} placeholder="Select Rate Type" className="px-3 py-2.5 border border-gray-300 rounded-xl bg-slate-50 focus:ring-2 focus:ring-blue-500" />
 //               </div>
 //             </div>
 //           </div>
@@ -321,18 +508,11 @@
 //                   </div>
 //                   <div>
 //                     <label className="block text-xs font-semibold text-gray-600 mb-1">Contractor Type {req}</label>
-//                     <select name="Contractor_Type_2" value={contractor.Contractor_Type_2} onChange={(e) => handleContractorChange(ci, e)} required className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white">
-//                       <option value="">Select Type</option>
-//                       {dropdowns.contractorTypes.map((t, i) => <option key={i} value={t}>{t}</option>)}
-//                     </select>
+//                     <SearchableSelect name="Contractor_Type_2" value={contractor.Contractor_Type_2} onChange={(e) => handleContractorChange(ci, e)} options={dropdowns.contractorTypes} placeholder="Select Type" className="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white" />
 //                   </div>
 //                   <div>
 //                     <label className="block text-xs font-semibold text-gray-600 mb-1">GST Certificate {req}</label>
-//                     <select name="GST_Certificate_2" value={contractor.GST_Certificate_2} onChange={(e) => handleContractorChange(ci, e)} required className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white">
-//                       <option value="">Select</option>
-//                       <option value="Yes">Yes</option>
-//                       <option value="No">No</option>
-//                     </select>
+//                     <SearchableSelect name="GST_Certificate_2" value={contractor.GST_Certificate_2} onChange={(e) => handleContractorChange(ci, e)} options={['Yes', 'No']} placeholder="Select" className="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white" />
 //                   </div>
 //                   <div>
 //                     <label className="block text-xs font-semibold text-gray-600 mb-1">Turnover {req}</label>
@@ -370,18 +550,12 @@
 
 //                       <div>
 //                         <label className="block text-xs font-semibold text-gray-600 mb-1">Work Category {req}</label>
-//                         <select name="Work_Category_3" value={q.Work_Category_3} onChange={(e) => handleQuotationChange(ci, qi, e)} required className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white">
-//                           <option value="">Select Category</option>
-//                           {dropdowns.workCategories.map((c, i) => <option key={i} value={c}>{c}</option>)}
-//                         </select>
+//                         <SearchableSelect name="Work_Category_3" value={q.Work_Category_3} onChange={(e) => handleQuotationChange(ci, qi, e)} options={dropdowns.workCategories} placeholder="Select Category" className="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white" />
 //                       </div>
 
 //                       <div className="lg:col-span-3">
 //                         <label className="block text-xs font-semibold text-gray-600 mb-1">Work Description {req}</label>
-//                         <select name="Work_Description_3" value={q.Work_Description_3} onChange={(e) => handleQuotationChange(ci, qi, e)} required className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white">
-//                           <option value="">Select Description</option>
-//                           {dropdowns.contractorTypes.map((t, i) => <option key={i} value={t}>{t}</option>)}
-//                         </select>
+//                         <SearchableSelect name="Work_Description_3" value={q.Work_Description_3} onChange={(e) => handleQuotationChange(ci, qi, e)} options={dropdowns.contractorTypes} placeholder="Select Description" className="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white" />
 //                       </div>
 
 //                       <div>
@@ -391,10 +565,7 @@
 
 //                       <div>
 //                         <label className="block text-xs font-semibold text-gray-600 mb-1">Unit {req}</label>
-//                         <select name="Unit_3" value={q.Unit_3} onChange={(e) => handleQuotationChange(ci, qi, e)} required className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white">
-//                           <option value="">Select Unit</option>
-//                           {dropdowns.units?.map((u, i) => <option key={i} value={u}>{u}</option>)}
-//                         </select>
+//                         <SearchableSelect name="Unit_3" value={q.Unit_3} onChange={(e) => handleQuotationChange(ci, qi, e)} options={dropdowns.units || []} placeholder="Select Unit" className="px-3 py-2 border border-gray-300 rounded-lg text-sm bg-white" />
 //                       </div>
 
 //                       <div>
@@ -668,6 +839,7 @@ const emptyQuotation = () => ({
   Unit_3: '',
   Rate_3: '',
   Total_Value_3: '',
+  Quotation_Remark_3: '', // optional → sheet column G
 });
 
 const emptyContractor = () => ({
@@ -888,7 +1060,7 @@ const ContractorRequirementForm = () => {
       <div className="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
         <div className="bg-slate-900 px-6 py-4">
           <h2 className="text-xl font-bold text-white">Contractor Requirement Form</h2>
-          <p className="text-slate-400 text-sm mt-1">Sab fields required hain</p>
+          <p className="text-slate-400 text-sm mt-1">Sab fields required · Sirf Remark optional</p>
         </div>
 
         <form onSubmit={handleSubmit} className="p-6 space-y-8" noValidate>
@@ -1022,6 +1194,11 @@ const ContractorRequirementForm = () => {
                       <div>
                         <label className="block text-xs font-bold text-emerald-600 mb-1">Total Value {req}</label>
                         <input type="text" readOnly value={q.Total_Value_3} placeholder="Auto" className="w-full px-3 py-2 border border-emerald-200 bg-emerald-50 rounded-lg text-sm font-bold text-emerald-700" />
+                      </div>
+
+                      <div className="md:col-span-2 lg:col-span-4">
+                        <label className="block text-xs font-semibold text-gray-600 mb-1">Remark <span className="text-gray-400 font-normal">(optional)</span></label>
+                        <textarea name="Quotation_Remark_3" value={q.Quotation_Remark_3} onChange={(e) => handleQuotationChange(ci, qi, e)} rows={2} placeholder="Is quotation ke baare me remark..." className="w-full px-3 py-2 border border-gray-300 rounded-lg text-sm resize-none" />
                       </div>
                     </div>
                   ))}
