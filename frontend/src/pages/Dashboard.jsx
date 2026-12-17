@@ -14,10 +14,12 @@ import {
   Receipt,
   Sparkles,
   ExternalLink,
+  ClipboardList,
 } from "lucide-react";
 import { useNavigate, useLocation, Outlet } from "react-router-dom";
 import { useSelector, useDispatch } from "react-redux";
 import { logout } from "../features/auth/authSlice";
+import { WORK_ORDER_MENU, WORK_ORDER_ACCESS } from "../features/WorkOrder/workOrderSlice";
 
 const Dashboard = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
@@ -186,6 +188,16 @@ const Dashboard = () => {
   allowedUserTypes: ["admin", "Ramprasad"], // Jo user types allow karne hain unhe yahan daalein
   category: "payment",
 },
+
+    // WORK ORDER (kaun dekhega → workOrderSlice.js ki WORK_ORDER_ACCESS list)
+    ...WORK_ORDER_MENU.map((m) => ({
+      id: m.id,
+      name: m.label,
+      icon: ClipboardList,
+      path: m.path,
+      allowedUserTypes: ["admin", ...WORK_ORDER_ACCESS[m.key]],
+      category: "workorder",
+    })),
   ];
 
   const getPagesByCategory = (category) => {
@@ -222,6 +234,13 @@ const Dashboard = () => {
       icon: FileText,
       pages: getPagesByCategory("debit"),
       color: "hover:text-orange-600 border-orange-500",
+    },
+    {
+      id: "workorder",
+      name: "Work Order",
+      icon: ClipboardList,
+      pages: getPagesByCategory("workorder"),
+      color: "hover:text-teal-600 border-teal-500",
     },
   ];
 

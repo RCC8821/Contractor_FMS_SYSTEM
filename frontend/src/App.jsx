@@ -30,6 +30,12 @@ import SD_Amount from "./components/Payment/SD_Amount";
 import Material from "./components/Debit/Material";
 import Labour from "./components/Debit/Labour";
 
+///////// Work Order
+import Requirement_Received from "./components/WorkOrder/Requirement_Received";
+import Approve_Required from "./components/WorkOrder/Approve_Required";
+import Accountant from "./components/WorkOrder/Accountant";
+import All_Stages from "./components/WorkOrder/All_Stages";
+
 
 
 const ProtectedRoute = ({ children }) => {
@@ -93,6 +99,12 @@ const App = () => {
 
           <Route path="Material_debit" element={<Material/>}/>
           <Route path="Labour_debit" element={<Labour/>}/>
+
+          {/* Work Order */}
+          <Route path="WO_Requirement_Received" element={<Requirement_Received />} />
+          <Route path="WO_Approve_Required" element={<Approve_Required />} />
+          <Route path="WO_Accountant" element={<Accountant />} />
+          <Route path="WO_All_Stages" element={<All_Stages />} />
 
         </Route>
         <Route path="*" element={<Navigate to="/" />} />

@@ -35,6 +35,9 @@ const SD_Amount = require('./All_Fms_Api/Payment/SD_Amount');
 const MaterialDebit = require('./All_Fms_Api/Debit/MaterialDebit')
 const LabourDebit = require('./All_Fms_Api/Debit/LabourDebit')
 
+// Work Order
+const Work_Order = require('./All_Fms_Api/Work_Order/Work_Order');
+
 const app = express();
 // 1. CORS (Pehle daalo)
 app.use(cors({
@@ -93,6 +96,9 @@ app.use('/api', SD_Amount);
 
 app.use('/api/debit',MaterialDebit)
 app.use('/api/debit',LabourDebit)
+
+// Work Order
+app.use('/api', Work_Order);
 // 7. Health Check
 app.get('/', (req, res) => {
   res.json({ message: 'FMS Backend Running!', time: new Date().toISOString() });

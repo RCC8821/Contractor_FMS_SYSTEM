@@ -25,6 +25,9 @@ import { sdAmountApi } from './features/Payment/SD_Amount_Slice';
 import {materialSliceApi} from './features/debit/materialSlice'
 import {labourSliceApi} from './features/debit/labourSlice'
 
+///// Work Order
+import { workOrderApi } from './features/WorkOrder/workOrderSlice';
+
 
 
 export const store = configureStore({
@@ -49,6 +52,8 @@ export const store = configureStore({
 
     [materialSliceApi.reducerPath]: materialSliceApi.reducer,
     [labourSliceApi.reducerPath]: labourSliceApi.reducer,
+    ///// Work Order
+    [workOrderApi.reducerPath]: workOrderApi.reducer,
 
 
     
@@ -75,6 +80,8 @@ export const store = configureStore({
 
       .concat(materialSliceApi.middleware)
       .concat(labourSliceApi.middleware)
+      /// Work Order
+      .concat(workOrderApi.middleware)
 
    
 });
