@@ -10,7 +10,7 @@ const BASE_URL = import.meta.env.VITE_BACKEND_URL || 'http://localhost:5001';
 export const WORK_ORDER_ACCESS = {
   requirementReceived: ['Mohit Mishra'],   // REQUIREMENT RECEIVED
   approveRequired: ['Ashok Sir'],          // APPROVE REQUIRED
-  accountant: ['Ramprasad'],               // ACCOUNTANT (Payment Tally wale)
+  accountant: ['Ramprasad', 'Mohit Mishra'],               // ACCOUNTANT (Payment Tally wale)
   allStages: ['Mohit Mishra', 'Ashok Sir', 'Ramprasad'], // ALL STAGES (teeno dekhenge)
 };
 const ADMIN_TYPES = ['admin', 'administrator']; // admin ko sab dikhega
