@@ -24,6 +24,7 @@ const PCOL = {
   PERCENT: 4,     // E  Percentage( %)_Of_Item
   VALUE: 5,       // F  Value_Of_Item
   WORK_STATUS: 6, // G  Work Status
+  PROJECT_NAME: 7, // H  Project Name
   // ---- APPROVE REQUIRED (Ashok Sir) ----
   PLANNED_12: 9,  // J  PLANNED_12
   ACTUAL_12: 10,  // K  ACTUAL_12
@@ -111,6 +112,7 @@ async function readProjectData() {
     stage: find('stage description'),
     percent: find('stage %', 'stage'),
     amount: find('basic stage amount', 'amount'),
+    projectName: find('project name'),
   };
 
   return rows
@@ -123,6 +125,7 @@ async function readProjectData() {
       stageDescription: str(r[c.stage]).trim(),
       stagePercent: str(r[c.percent]).trim(),
       stageAmount: str(r[c.amount]).trim(),
+      projectName: c.projectName >= 0 ? str(r[c.projectName]).trim() : '', // Project Data → I column
       done: norm(r[9]) === 'done', // Project Data → J column
     }))
     .filter((r) => r.uid && r.workItem);
@@ -150,6 +153,7 @@ function mapPaymentRow({ row, sheetRow }, partByUid) {
     percent: str(row[PCOL.PERCENT]),
     value: str(row[PCOL.VALUE]),
     workStatus: str(row[PCOL.WORK_STATUS]),
+    projectName: str(row[PCOL.PROJECT_NAME]),
     planned12: str(row[PCOL.PLANNED_12]),
     status12: str(row[PCOL.STATUS_12]),
     remark12: str(row[PCOL.REMARK_12]),
@@ -412,7 +416,7 @@ router.post('/work-order/requirement-received', async (req, res) => {
     const targetRow = existing ? existing.sheetRow : PAY_HEADER_ROW + 1 + (lastFilled + 1);
     const timestamp = getISTTimestamp();
 
-    // Payment_Schedule_FMS: A–G (G = Work Status → Completed); aage ke formula safe rehte hain
+    // Payment_Schedule_FMS: A–H (G = Work Status → Completed, H = Project Name); aage ke formula safe rehte hain
     // (Project Data ka J = Done yahan nahi — Accountant step me S = Done hone par jaata hai)
     await sheets.spreadsheets.values.batchUpdate({
       spreadsheetId: WORK_ORDER_SHEET_ID,
@@ -420,7 +424,7 @@ router.post('/work-order/requirement-received', async (req, res) => {
         valueInputOption: 'USER_ENTERED',
         data: [
           {
-            range: `${PAYMENT_SHEET}!A${targetRow}:G${targetRow}`,
+            range: `${PAYMENT_SHEET}!A${targetRow}:H${targetRow}`,
             values: [[
               timestamp,             // A Timestamp
               item.uid,              // B UID
@@ -429,6 +433,7 @@ router.post('/work-order/requirement-received', async (req, res) => {
               item.stagePercent,     // E Percentage( %)_Of_Item
               item.stageAmount,      // F Value_Of_Item
               'Completed',           // G Work Status
+              item.projectName,      // H Project Name (Project Data → I)
             ]],
           },
         ],

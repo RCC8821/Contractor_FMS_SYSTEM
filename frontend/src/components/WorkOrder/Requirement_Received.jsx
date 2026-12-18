@@ -100,6 +100,7 @@ const Requirement_Received = () => {
   const { data = { rows: [], sentUids: [] }, isLoading, isError, refetch } = useGetWorkOrderProjectDataQuery(undefined, { skip: !allowed });
   const [sendRow] = usePostRequirementReceivedMutation();
 
+  const [project, setProject] = useState("");
   const [workItem, setWorkItem] = useState("");
   const [part, setPart] = useState("");
   const [stage, setStage] = useState("");
@@ -108,12 +109,17 @@ const Requirement_Received = () => {
   const rows = data.rows;
   const sent = useMemo(() => new Set(data.sentUids.map((u) => u.toLowerCase())), [data.sentUids]);
 
+  // Project badla → Work Item se niche sab reset
+  useEffect(() => { setWorkItem(""); }, [project]);
   // Work Item badla → niche wale reset
   useEffect(() => { setPart(""); setStage(""); }, [workItem]);
   useEffect(() => { setStage(""); }, [part]);
 
-  const workItems = useMemo(() => unique(rows.map((r) => r.workItem)), [rows]);
-  const itemRows = useMemo(() => rows.filter((r) => r.workItem === workItem), [rows, workItem]);
+  // Sabse pehle Project Name, uske hisaab se Work Item
+  const projects = useMemo(() => unique(rows.map((r) => r.projectName)), [rows]);
+  const projectRows = useMemo(() => rows.filter((r) => r.projectName === project), [rows, project]);
+  const workItems = useMemo(() => unique(projectRows.map((r) => r.workItem)), [projectRows]);
+  const itemRows = useMemo(() => projectRows.filter((r) => r.workItem === workItem), [projectRows, workItem]);
   const parts = useMemo(() => unique(itemRows.map((r) => r.part)), [itemRows]);
   const hasParts = parts.length > 0;
 
@@ -128,7 +134,7 @@ const Requirement_Received = () => {
 
   const handleSend = async (r) => {
     const ok = window.confirm(
-      `Payment Schedule me bhejna hai?\n\n${r.uid} · ${r.workItem}${r.part ? ` · ${r.part}` : ""}\n${r.stageDescription} · ${r.stagePercent} · Rs. ${r.stageAmount}`
+      `Payment Schedule me bhejna hai?\n\n${r.uid} · ${r.workItem}${r.part ? ` · ${r.part}` : ""}\n${r.stageDescription} · ${r.stagePercent} · Rs. ${r.stageAmount}${r.projectName ? `\nProject: ${r.projectName}` : ""}`
     );
     if (!ok) return;
     setSendingUid(r.uid);
@@ -150,7 +156,7 @@ const Requirement_Received = () => {
       <div className="bg-white rounded-2xl shadow-sm border border-gray-200">
         <div className="bg-slate-900 px-6 py-4 rounded-t-2xl">
           <h2 className="text-xl font-bold text-white">Requirement Received</h2>
-          <p className="text-slate-400 text-sm mt-1">Work Item chuno → row ke aage ➜ dabao to Payment Schedule me chali jayegi</p>
+          <p className="text-slate-400 text-sm mt-1">Project → Work Item chuno → row ke aage ➜ dabao to Payment Schedule me chali jayegi</p>
         </div>
 
         <div className="p-6 space-y-6">
@@ -160,9 +166,11 @@ const Requirement_Received = () => {
             </div>
           )}
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-4 gap-5">
+            <SearchSelect label="Project Name *" value={project} onChange={setProject} options={projects}
+              placeholder={isLoading ? "Loading..." : "Select Project"} disabled={isLoading} />
             <SearchSelect label="Work Item *" value={workItem} onChange={setWorkItem} options={workItems}
-              placeholder={isLoading ? "Loading..." : "Select Work Item"} disabled={isLoading} />
+              placeholder={project ? "Select Work Item" : "Pehle Project chuno"} disabled={!project} />
             {hasParts && (
               <SearchSelect label="Part / Road / Zone" value={part} onChange={setPart} options={parts}
                 placeholder="Select Part / Road / Zone" disabled={!workItem} />
@@ -173,7 +181,7 @@ const Requirement_Received = () => {
 
           {workItem && (
             <div className="overflow-auto max-h-[calc(100vh-320px)] border border-gray-200 rounded-xl">
-              <table className="w-full min-w-[900px] border-collapse">
+              <table className="w-full min-w-[1050px] border-collapse">
                 <thead>
                   <tr>
                     <Th>UID</Th>
@@ -182,12 +190,13 @@ const Requirement_Received = () => {
                     <Th>Stage Description</Th>
                     <Th className="text-right">Stage %</Th>
                     <Th className="text-right">Basic Stage Amount (Rs.)</Th>
+                    <Th>Project Name</Th>
                     <Th className="!bg-indigo-800 text-center w-24">Action</Th>
                   </tr>
                 </thead>
                 <tbody>
                   {!tableRows.length ? (
-                    <tr><td colSpan={7} className="text-center py-10 text-gray-500">Koi row nahi mili</td></tr>
+                    <tr><td colSpan={8} className="text-center py-10 text-gray-500">Koi row nahi mili</td></tr>
                   ) : tableRows.map((r, i) => {
                     const isSent = sent.has(r.uid.toLowerCase());
                     return (
@@ -198,6 +207,7 @@ const Requirement_Received = () => {
                         <Td>{r.stageDescription}</Td>
                         <Td className="text-right font-semibold">{r.stagePercent}</Td>
                         <Td className="text-right font-bold text-emerald-700">{r.stageAmount}</Td>
+                        <Td>{r.projectName}</Td>
                         <td className="border border-gray-200 px-3 py-2 text-center">
                           {isSent ? (
                             <span className="inline-flex items-center gap-1 text-xs font-bold text-emerald-700"><CheckCircle2 size={16} /> Sent</span>
